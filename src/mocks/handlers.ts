@@ -1,4 +1,4 @@
-import { http, HttpResponse, delay } from 'msw';
+import { http, HttpResponse } from 'msw';
 import type { IPProject, ProjectListResponse, ProjectStatus, AuthStatus, ColumnType } from '../types/project';
 import { cloneSeed } from './data/projects';
 
@@ -72,7 +72,6 @@ function bumpProgress(p: IPProject): IPProject {
     return p;
   }
   const newPercent = Math.min(p.progress.percent + Math.floor(Math.random() * 8) + 2, 99);
-  const steps = ['音频降噪', '视频剪辑', '字幕生成', '转码处理', '封面生成', '内容审核'];
   const currentStep =
     newPercent > 80 ? '内容审核' :
     newPercent > 60 ? '字幕生成' :

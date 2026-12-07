@@ -1,4 +1,4 @@
-import type { IPProject, ProjectStatus, AuthStatus, ColumnType, ReviewStatus, JobProgress } from '../../types/project';
+import type { IPProject, ProjectStatus, JobProgress } from '../../types/project';
 
 /**
  * 12 条虚构 seed 数据，覆盖 6 种项目状态各 2 条。

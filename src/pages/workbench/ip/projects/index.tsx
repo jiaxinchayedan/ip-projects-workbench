@@ -257,14 +257,16 @@ export default function ProjectsPage() {
   useEffect(() => {
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        // 页面隐藏：清除轮询
+        // 页面隐藏：清除轮询（计数保留，恢复后继续累计 30 分钟窗口）
         if (pollIntervalRef.current) {
           clearInterval(pollIntervalRef.current);
           pollIntervalRef.current = null;
         }
       } else {
-        // 页面恢复可见：如果有处理中项目且未超时，恢复轮询
+        // 页面恢复可见：如有处理中项目且未超时，恢复轮询
+        // 计数守卫：仅在恢复启动时重置一次，避免 hidden→visible 抖动重置 30min 窗口
         if (hasProcessingItems && !pollIntervalRef.current && !pollingTimedOut) {
+          pollCountRef.current = 0;
           pollIntervalRef.current = setInterval(pollProgress, POLL_INTERVAL_MS);
         }
       }

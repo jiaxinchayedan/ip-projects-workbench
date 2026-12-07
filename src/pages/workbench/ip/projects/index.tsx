@@ -264,9 +264,8 @@ export default function ProjectsPage() {
         }
       } else {
         // 页面恢复可见：如有处理中项目且未超时，恢复轮询
-        // 计数守卫：仅在恢复启动时重置一次，避免 hidden→visible 抖动重置 30min 窗口
+        // 计数不重置：30 分钟上限为本次处理会话的累计值，切换可见性不会延长窗口
         if (hasProcessingItems && !pollIntervalRef.current && !pollingTimedOut) {
-          pollCountRef.current = 0;
           pollIntervalRef.current = setInterval(pollProgress, POLL_INTERVAL_MS);
         }
       }
